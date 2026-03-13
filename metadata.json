@@ -1,0 +1,5 @@
+{
+  "name": "SwiftRide Taxi",
+  "description": "A comprehensive taxi booking system with driver verification, real-time availability, and admin management.",
+  "requestFramePermissions": ["geolocation"]
+}

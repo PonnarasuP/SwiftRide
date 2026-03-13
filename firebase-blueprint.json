@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the taxi booking system.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "driver", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "DriverProfile": {
+      "title": "Driver Profile",
+      "description": "Extended profile for drivers.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "licenseUrl": { "type": "string" },
+        "carDocsUrl": { "type": "string" },
+        "carModel": { "type": "string" },
+        "carNumber": { "type": "string" },
+        "baseFare": { "type": "number" },
+        "chargePerKm": { "type": "number" },
+        "isAvailable": { "type": "boolean" },
+        "currentLocation": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "status", "baseFare", "chargePerKm"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A taxi booking request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "status": { "type": "string", "enum": ["requested", "accepted", "rejected", "started", "completed", "cancelled"] },
+        "pickupLocation": { "type": "string" },
+        "dropoffLocation": { "type": "string" },
+        "scheduledAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "estimatedFare": { "type": "number" }
+      },
+      "required": ["customerId", "driverId", "status", "pickupLocation", "dropoffLocation", "scheduledAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User account information."
+    },
+    "/drivers/{uid}": {
+      "schema": "DriverProfile",
+      "description": "Driver-specific details and verification status."
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Booking requests and history."
+    }
+  }
+}
